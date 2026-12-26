@@ -1,0 +1,27 @@
+# The plugin relies on how micromark handles `*`, so a new micromark could
+# break it without any change here. This finds out before users do.
+name: Latest micromark
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      # Without the lockfile, indirect dependencies move to their latest too.
+      - run: rm pnpm-lock.yaml && pnpm update --latest
+      - run: pnpm why micromark micromark-core-commonmark
+      - run: pnpm build
+      - run: pnpm test
+      - run: pnpm test:types

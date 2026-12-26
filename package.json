@@ -1,0 +1,57 @@
+{
+  "name": "remark-thai-friendly",
+  "version": "0.1.0",
+  "description": "remark plugin that makes Markdown bold and italics work in Thai text",
+  "keywords": [
+    "remark",
+    "remark-plugin",
+    "micromark",
+    "markdown",
+    "commonmark",
+    "thai",
+    "emphasis",
+    "react-markdown"
+  ],
+  "license": "MIT",
+  "author": "Panithi Nakkhruea (https://github.com/sbpann)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/argonlab-io/remark-th-friendly.git"
+  },
+  "bugs": "https://github.com/argonlab-io/remark-th-friendly/issues",
+  "type": "module",
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test",
+    "test:types": "tsc -p test",
+    "prepack": "pnpm run build"
+  },
+  "devDependencies": {
+    "@types/mdast": "^4.0.4",
+    "@types/react": "^19.3.4",
+    "commonmark-spec": "^0.31.2",
+    "micromark": "^4.0.3",
+    "micromark-util-types": "^2.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-stringify": "^10.0.1",
+    "remark": "^15.0.1",
+    "remark-cjk-friendly": "^2.3.6",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "typescript": "^7.1.2",
+    "unified": "^11.0.5"
+  },
+  "packageManager": "pnpm@12.16.1"
+}
