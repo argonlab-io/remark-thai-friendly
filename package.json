@@ -16,9 +16,9 @@
   "author": "Panithi Nakkhruea (https://github.com/sbpann)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/argonlab-io/remark-th-friendly.git"
+    "url": "git+https://github.com/argonlab-io/remark-thai-friendly.git"
   },
-  "bugs": "https://github.com/argonlab-io/remark-th-friendly/issues",
+  "bugs": "https://github.com/argonlab-io/remark-thai-friendly/issues",
   "type": "module",
   "exports": "./dist/index.js",
   "types": "./dist/index.d.ts",
