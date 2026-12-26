@@ -25,7 +25,12 @@ jobs:
           node-version: ${{ matrix.node }}
       # The lockfile holds the newest versions; the oldest are forced here.
       - if: matrix.micromark == 'oldest'
-        run: printf 'overrides:\n  micromark: 4.0.0\n  micromark-core-commonmark: 2.0.0\n' >> pnpm-workspace.yaml
+        run: |
+          cat >> pnpm-workspace.yaml <<'EOT'
+          overrides:
+            micromark: 4.0.0
+            micromark-core-commonmark: 2.0.0
+          EOT
       - run: pnpm install ${{ matrix.micromark == 'oldest' && '--no-frozen-lockfile' || '--frozen-lockfile' }}
       - run: pnpm why micromark micromark-core-commonmark
       - run: pnpm build
